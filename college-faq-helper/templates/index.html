@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>College FAQ Helper</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main>
+        <h1>College FAQ Helper</h1>
+        <p class="note">Welcome to the College FAQ Helper!</p>
+        <p class="note">
+            Ask questions about college timings, library,
+            examinations, fees and placement activities.
+        </p>
+        <hr>
+        <form method="post">
+            <label for="question">Your question</label>
+            <input id="question"
+                   name="question"
+                   value="{{ question }}"
+                   placeholder="Enter your question here"
+                   autofocus
+                   required>
+            <button type="submit">Ask</button>
+            <button type="button"
+                    onclick="window.location.href='/'">
+                Clear
+            </button>
+        </form>
+        {% if question %}
+        <section class="reply">
+            <p class="source">Submitted Question</p>
+            <p>You asked: {{ question }}</p>
+            <p class="note">Your question has been received successfully.</p>
+        </section>
+        {% endif %}
+        <hr>
+        <h3>Frequently Asked Questions</h3>
+        <p>1. What is the college timing?</p>
+        <p>2. What are the library working hours?</p>
+        <p>3. When will the examinations begin?</p>
+        <p>4. How can I contact the placement department?</p>
+        <hr>
+        <p class="note">Developed by DARWIN</p>
+    </main>
+</body>
+</html>
